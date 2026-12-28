@@ -14,6 +14,19 @@ gcloud config set project プロジェクトID
 gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
 ```
 
+5. ビルドに使う既定のサービスアカウントに、Cloud Run のビルド用の役割を付ける。
+   新しいプロジェクトではこれがないと、デプロイが `storage.objects.get` の 403 で失敗する。
+
+```bash
+PROJECT_ID=$(gcloud config get-value project)
+PROJECT_NUMBER=$(gcloud projects describe "$PROJECT_ID" --format='value(projectNumber)')
+gcloud projects add-iam-policy-binding "$PROJECT_ID" \
+  --member="serviceAccount:${PROJECT_NUMBER}-compute@developer.gserviceaccount.com" \
+  --role=roles/run.builder
+```
+
+反映に1〜2分かかることがある。
+
 ## 公開
 ```bash
 git clone https://github.com/masauehr/dry_route.git
@@ -32,6 +45,11 @@ gcloud run deploy dry-route --source . --region asia-northeast1 \
 cd dry_route && git pull
 ```
 のあと、上の `gcloud run deploy` をもう一度実行する。
+
+## 公開中の環境
+- URL: <https://dry-route-1006853881069.asia-northeast1.run.app>
+- プロジェクト `uehr-lab`、リージョン `asia-northeast1`、サービス名 `dry-route`
+- 2026-12-28 に初回デプロイ。画面・`/api/frames`・`/api/route`（徒歩の2点）の応答を確認。
 
 ## 停止・削除
 ```bash
