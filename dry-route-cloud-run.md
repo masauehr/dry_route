@@ -47,6 +47,7 @@ cd dry_route && git pull
 のあと、上の `gcloud run deploy` をもう一度実行する。
 
 ## 公開中の環境
+- この公開先は **Google Cloud（Cloud Run）**。Render ではない（Render版 <https://dry-route.onrender.com> は別に残る）。
 - URL: <https://dry-route-1006853881069.asia-northeast1.run.app>
 - プロジェクト `uehr-lab`、リージョン `asia-northeast1`、サービス名 `dry-route`
 - 2026-12-28 に初回デプロイ。画面・`/api/frames`・`/api/route`（徒歩の2点）の応答を確認。

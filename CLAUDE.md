@@ -19,6 +19,7 @@
 ## 実行・デプロイ
 - ローカル: `python server.py [port]`（既定8795）
 - 公開デプロイ: Render（`render.yaml`同梱、[jma_mcp_remote](https://github.com/masauehr/jma-mcp-remote)と同じ構成）。`PORT` 環境変数を読む。デプロイ手順は README.md 参照。
+- 公開デプロイ（もう1つ）: Google Cloud の Cloud Run（`Dockerfile`同梱・プロジェクト `uehr-lab`・お試し枠）。pushでは自動反映されず、Cloud Shell で再デプロイする。手順は dry-route-cloud-run.md 参照。
 - ナウキャストは「今から60分先まで」しか意味を持たないため、GitHub Pages等の静的公開は不可（README.md「なぜサーバーが必要か」参照）。
 
 ## GitHub更新ルール

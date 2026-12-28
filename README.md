@@ -1,6 +1,6 @@
 # dry_route — 濡れない経路・出発時刻ナビ
 
-Cloud Run に載せる手順は、詳しくは [dry-route-cloud-run.md](dry-route-cloud-run.md) を参照
+Google Cloud（Cloud Run）版の手順は、詳しくは [dry-route-cloud-run.md](dry-route-cloud-run.md) を参照
 
 詳しくは [dry_route_intro.pptx](dry_route_intro.pptx)（紹介資料）を参照
 
@@ -10,6 +10,8 @@ Cloud Run に載せる手順は、詳しくは [dry-route-cloud-run.md](dry-rout
 > 元は [weather_hackathon_ideas](https://github.com/masauehr/weather_hackathon_ideas)（気象×生成AIハッカソン事前準備）のアイデア ID-15 として検証したもの。検証がGOだったため独立プロジェクトとして切り出した（2026-09-29）。
 
 **公開デモ → <https://dry-route.onrender.com>**（Render無料プラン。15分無アクセスでスリープ、次回アクセス時に再起動のため数十秒かかる場合あり）
+
+**Google Cloud版 → <https://dry-route-1006853881069.asia-northeast1.run.app>**（Renderではなく Google Cloud の Cloud Run で動作。お試し枠を利用しているため、期限後は停止する場合あり）
 
 ## 結論（先に）
 | 問い | 結果 |
@@ -47,6 +49,9 @@ python server.py       # http://127.0.0.1:8795/
 
 無料プランは15分間アクセスがないとスリープし、次回アクセス時に再起動で数十秒かかる。GitHubへのpush後の自動デプロイはRenderのサービス設定（Auto-Deploy）に従う。
 
+### 公開デプロイ（Google Cloud の Cloud Run）
+[Dockerfile](Dockerfile) を使い、Cloud Shell からデプロイする。Render版とは別の公開先で、コードは同じ。GitHubへpushしても自動では反映されないので、再デプロイが必要。手順は [dry-route-cloud-run.md](dry-route-cloud-run.md) を参照。
+
 ## なぜサーバーが必要か（GitHub Pagesで公開できない理由）
 - 降水ナウキャストは「今から60分先まで」しか意味を持たないデータで、静的サイトに事前計算した結果を置いても数分で無意味になる。
 - 気圧配置の判定に使う `targetTimes_N2.json` 等のJSONにCORSヘッダーが無く、ブラウザから直接fetchできない（実測で確認。OSRMには`Access-Control-Allow-Origin: *`があり直接叩けるが、JMA側には無い）。
@@ -58,7 +63,7 @@ python server.py       # http://127.0.0.1:8795/
 |---|---|
 | [fetch_nowcast.py](fetch_nowcast.py) | 高解像度降水ナウキャストの基準時刻・予測時刻一覧取得、タイルPNGの取得・αチャンネルでの降雨判定 |
 | [route.py](route.py) | 経由地（2点以上）をOSRMで道路に沿った経路にスナップし、出発時刻を5分ずつ遅らせた候補ごとに「経路上の何点が濡れるか」を評価して最良の出発時刻を推す |
-| [server.py](server.py) | ブラウザ向けAPI（`/api/frames`, `/api/route`）＋静的ファイル配信。ローカル・Render等のデプロイ両対応（`PORT`環境変数を読む） |
+| [server.py](server.py) | ブラウザ向けAPI（`/api/frames`, `/api/route`）＋静的ファイル配信。ローカル・Render・Cloud Run の両方に対応（`PORT`環境変数を読む） |
 | [webapp/](webapp/) | Leaflet地図のデモUI（Vanilla JS） |
 
 CLI実行: `python route.py walk`（徒歩4.8km/h） / `python route.py bike`（自転車15km/h）
